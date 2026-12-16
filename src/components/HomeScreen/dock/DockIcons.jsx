@@ -18,7 +18,7 @@ export function AppStoreIcon({ onClick }) {
         <motion.div
             layoutId="appstore-app"
             onClick={onClick}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            transition={{ type: 'spring', stiffness: 325, damping: 30 }}
             className="w-[80px] h-[80px] rounded-[17px] overflow-hidden cursor-pointer select-none shadow-md shadow-black/20"
         >
             <img
@@ -37,7 +37,7 @@ export function PhotosIcon({ onClick }) {
         <motion.div
             layoutId="photos-app"
             onClick={onClick}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            transition={{ type: 'spring', stiffness: 325, damping: 30 }}
             className="w-[80px] h-[80px] rounded-[17px] overflow-hidden cursor-pointer select-none shadow-md shadow-black/20 bg-white"
         >
             <img
@@ -56,7 +56,7 @@ export function MailIcon({ onClick }) {
         <motion.div
             layoutId="mail-app"
             onClick={onClick}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            transition={{ type: 'spring', stiffness: 325, damping: 30 }}
             className="w-[80px] h-[80px] rounded-[17px] overflow-hidden cursor-pointer select-none shadow-md shadow-blue-500/20"
         >
             <img
@@ -75,7 +75,7 @@ export function FilesIcon({ onClick }) {
         <motion.div
             layoutId="files-app"
             onClick={onClick}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            transition={{ type: 'spring', stiffness: 325, damping: 30 }}
             className="w-[80px] h-[80px] rounded-[17px] overflow-hidden cursor-pointer select-none shadow-md shadow-black/20 bg-white"
         >
             <img

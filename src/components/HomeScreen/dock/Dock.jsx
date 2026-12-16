@@ -1,13 +1,17 @@
-import React from 'react'
-import { AppStoreIcon, PhotosIcon, MailIcon, FilesIcon } from './DockIcons'
+import { motion } from 'motion/react'
+import { apps } from '../apps'
 
 export default function Dock({ onOpenApp }) {
     return (
-        <div className="w-full h-[116px] rounded-[36px] bg-neutral-900/30 backdrop-blur-xl border border-white/40 flex items-center justify-between px-4 mb-4 shadow-2xl shadow-black/30">
-            <AppStoreIcon onClick={() => onOpenApp?.('appstore')} />
-            <PhotosIcon onClick={() => onOpenApp?.('photos')} />
-            <MailIcon onClick={() => onOpenApp?.('email')} />
-            <FilesIcon onClick={() => onOpenApp?.('filestorage')} />
+        <div className="flex h-[114px] w-full items-center justify-between rounded-[39px] phone-glass home-glass px-[17px] shadow-[inset_0_1px_1px_#ffffff30,0_8px_24px_#0002] backdrop-blur-xl backdrop-saturate-150">
+            {apps.filter(app => app.dock).map(app => (
+                <motion.button key={app.id} type="button" layoutId={app.layoutId}
+                    aria-label={app.name} onClick={() => onOpenApp(app.id)}
+                    transition={{ type: 'spring', stiffness: 325, damping: 30 }}
+                    className="size-[76px] overflow-hidden rounded-[16px] bg-white shadow-sm active:scale-95">
+                    <img src={app.icon} alt="" draggable={false} className={`size-full object-cover ${app.scale || ''}`} />
+                </motion.button>
+            ))}
         </div>
     )
 }

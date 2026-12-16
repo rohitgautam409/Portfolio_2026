@@ -1,7 +1,6 @@
 import React from 'react'
 import SearchPill from './SearchPill'
 import Dock from './Dock'
-import HomeIndicator from './HomeIndicator'
 
 export default function DockSection({ onOpenApp }) {
     return (

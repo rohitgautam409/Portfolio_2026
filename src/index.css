@@ -18,3 +18,73 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
+
+.phone-screen :is(button, a, [role="button"]) {
+    cursor: pointer;
+}
+
+.phone-screen :is(button, a, input, textarea):focus-visible {
+    outline: 3px solid #529cff;
+    outline-offset: 2px;
+}
+
+[data-appearance] {
+    --page: #000;
+    --glass: rgb(18 18 22 / 48%);
+    --glass-edge: #ffffff38;
+    --github-bg: #000;
+    --github-empty: #28282b;
+    --selected-tab: #48484c;
+    --panel: #1d1d1f;
+    --ink: white;
+    --secondary: #aaaab0;
+    --line: #ffffff20;
+}
+
+[data-appearance="light"] {
+    --page: #f2f2f7;
+    --glass: rgb(255 255 255 / 60%);
+    --glass-edge: #ffffffaa;
+    --github-bg: white;
+    --github-empty: #ebedf0;
+    --selected-tab: white;
+    --panel: white;
+    --ink: #161618;
+    --secondary: #5f6068;
+    --line: #0002;
+}
+
+[data-appearance="light"] .home-glass {
+    --glass: rgb(255 255 255 / 15%);
+    --glass-edge: rgb(255 255 255 / 25%);
+    color: white;
+}
+
+.phone-glass {
+    background-color: var(--glass);
+    border: 1px solid var(--glass-edge);
+    color: var(--ink);
+}
+
+.phone-screen .phone-page {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.phone-page {
+    color: var(--ink);
+    background: var(--page);
+}
+
+.phone-panel {
+    color: var(--ink);
+    background: var(--panel);
+}
+
+[data-appearance="light"] .phone-page :is(.bg-neutral-300\/20, .bg-neutral-300\/10) {
+    background-color: #dcdce3c9;
+}
+
+[data-appearance="light"] .phone-page .text-blue-400 { color: #005dc5; }
+[data-appearance="light"] .phone-page .text-amber-400 { color: #945100; }
+

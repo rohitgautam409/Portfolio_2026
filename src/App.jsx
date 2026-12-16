@@ -40,14 +40,14 @@ export default function App() {
       >
         <div
           ref={screenElRef}
-          className="absolute top-0 left-0 pointer-events-auto will-change-transform"
+          className="phone-screen absolute top-0 left-0 pointer-events-auto"
           style={{
             width: '470px',
             height: '1010px',
             borderRadius: '70px',
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
-            transformOrigin: '50% 50%',
+            transformOrigin: '0 0',
             visibility: 'hidden',
           }}
         >

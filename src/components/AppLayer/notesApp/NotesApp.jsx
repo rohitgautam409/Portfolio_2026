@@ -1,113 +1,64 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion } from 'motion/react'
+import { Search } from 'lucide-react'
+import AppHeader from '../AppHeader'
 
-function ChevronLeft({ className = "h-5 w-5" }) {
-    return (
-        <svg
-            className={className}
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="2.5"
-            stroke="currentColor"
-        >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
-        </svg>
-    )
-}
+const originals = [
+    { title: 'Keeping the screen on the phone', body: 'The phone is a Three.js model, but the screen is a React page. On every frame I project the camera and screen positions into CSS transforms. That keeps the buttons aligned as the phone turns.' },
+    { title: 'My frontend toolkit', body: 'I use React for the app screens, Tailwind CSS for layout, React Three Fiber for the 3D scene and Motion to animate the icons as they open.' },
+    { title: 'Taps and drags', body: 'Drag outside the screen to rotate the phone. Starting a gesture inside the screen leaves it free to scroll through photos or read the résumé.' },
+    { title: 'Making the phone feel responsive', body: 'The model eases back into place when you release it. The app icons use a spring so opening and closing an app feels connected to the home screen.' },
+]
 
 export default function NotesApp({ onClose }) {
+    const [notes, setNotes] = useState(() => JSON.parse(localStorage.getItem('portfolio-notes') || 'null') || originals)
+    const [query, setQuery] = useState('')
+    const [editing, setEditing] = useState(false)
+    const [scrolled, setScrolled] = useState(false)
+    const matches = notes.map((note, index) => ({ ...note, index }))
+        .filter(note => (note.title + ' ' + note.body).toLowerCase().includes(query.trim().toLowerCase()))
+
+    function toggleEdit() {
+        if (editing) localStorage.setItem('portfolio-notes', JSON.stringify(notes))
+        setQuery('')
+        setEditing(!editing)
+    }
+
     return (
-        <motion.div
-            layoutId="notes-app"
-            transition={{
-                type: 'spring',
-                stiffness: 300,
-                damping: 30,
-            }}
-            className="absolute inset-0 z-30 flex h-full w-full select-none flex-col overflow-hidden bg-black text-white rounded-[70px]"
-        >
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="flex-1 flex flex-col h-full w-full overflow-hidden bg-black"
-            >
-                <div className="sticky top-10 z-20 flex items-center px-6 pb-3 pt-12 border-b border-white/5">
-                    <div className="w-[90px] flex items-center justify-start">
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            className="flex items-center gap-2 text-md font-semibold text-white cursor-pointer group active:scale-95 transition-transform"
-                        >
-                            <div className="p-2 rounded-full bg-neutral-800 group-hover:bg-neutral-700 transition-colors">
-                                <ChevronLeft className="h-5 w-5 text-amber-400" />
+        <motion.div layoutId="notes-app" transition={{ type: 'spring', stiffness: 325, damping: 30 }}
+            className="phone-page absolute inset-0 z-30 overflow-y-auto rounded-[70px] scrollbar-none"
+            onScroll={event => setScrolled(event.currentTarget.scrollTop > 8)}>
+            <AppHeader title="Notes" onClose={onClose} scrolled={scrolled} accent="text-amber-400"
+                action={<button type="button" className="text-xl font-semibold text-amber-400" onClick={toggleEdit}>{editing ? 'Done' : 'Edit'}</button>} />
+            <div className="px-6 pb-24">
+                <h1 className="mb-5 text-[42px] font-semibold tracking-tight">Notes</h1>
+                {editing ? <p className="text-lg text-[var(--secondary)]">Tap Done to save changes in this browser.</p> :
+                    <label className="phone-panel flex items-center gap-3 rounded-2xl px-4 py-3">
+                        <Search size={22} />
+                        <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+                            aria-label="Search notes" placeholder="Search notes" className="min-w-0 flex-1 text-xl" />
+                    </label>}
+                {['Pinned', 'More notes'].map((heading, group) => {
+                    const items = matches.filter(note => group === 0 ? note.index < 2 : note.index >= 2)
+                    return items.length > 0 && (
+                        <section key={heading}>
+                            <h2 className="mt-7 mb-3 px-3 text-base font-semibold text-[var(--secondary)] uppercase">{heading}</h2>
+                            <div className="phone-panel divide-y divide-[var(--line)] rounded-[26px] px-5">
+                                {items.map(({ title, body, index }) => (
+                                    <article key={index} className="py-5">
+                                        <h3 className="mb-2 text-[22px] font-semibold">{title}</h3>
+                                        {editing ? (
+                                            <textarea aria-label={title} rows={6} className="w-full text-lg" value={body}
+                                                onChange={event => setNotes(notes.map((note, i) => i === index ? { ...note, body: event.target.value } : note))} />
+                                        ) : <p className="text-lg leading-relaxed whitespace-pre-wrap text-[var(--secondary)]">{body}</p>}
+                                    </article>
+                                ))}
                             </div>
-                            <span className="text-white text-[15px]">Back</span>
-                        </button>
-                    </div>
-
-                    <div className="flex-1 flex items-center justify-center">
-                        <div className="rounded-full border border-white/10 bg-neutral-800/80 px-5 py-1.5 text-center text-[15px] font-medium text-white shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
-                            Notes
-                        </div>
-                    </div>
-
-                    <div className="w-[90px] flex items-center justify-end">
-                        <span className="text-xs font-semibold text-amber-400">Edit</span>
-                    </div>
-                </div>
-
-                <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-none px-6 py-4">
-                    <div className="w-full bg-neutral-900/80 border border-white/10 rounded-2xl px-4 py-2.5 flex items-center gap-3 mb-5">
-                        <svg className="w-4 h-4 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 1114 0z" />
-                        </svg>
-                        <span className="text-sm text-white/40">Search notes...</span>
-                    </div>
-
-                    <div className="text-xs font-bold text-white/40 uppercase tracking-widest px-2 mb-3">Pinned</div>
-
-                    <div className="space-y-3 mb-6">
-                        <div className="p-4 rounded-2xl bg-neutral-900 border border-white/10">
-                            <h4 className="text-[16px] font-bold text-white">Portfolio Architecture & 3D WebGL</h4>
-                            <div className="flex items-center gap-2 text-xs text-amber-400 font-medium mt-1 mb-2">
-                                <span>Today</span>
-                                <span>•</span>
-                                <span>Three.js + CSS3D Projection</span>
-                            </div>
-                            <p className="text-xs text-white/60 leading-relaxed">
-                                Built real-time mathematical perspective synchronization between WebGL camera and CSS3D matrix3d projections for sub-pixel screen alignment.
-                            </p>
-                        </div>
-
-                        <div className="p-4 rounded-2xl bg-neutral-900 border border-white/10">
-                            <h4 className="text-[16px] font-bold text-white">Core Tech Stack</h4>
-                            <div className="flex items-center gap-2 text-xs text-amber-400 font-medium mt-1 mb-2">
-                                <span>Yesterday</span>
-                                <span>•</span>
-                                <span>Engineering</span>
-                            </div>
-                            <p className="text-xs text-white/60 leading-relaxed">
-                                React 19, Tailwind CSS v4, Three.js, React Three Fiber, Framer Motion shared layoutId animations.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="text-xs font-bold text-white/40 uppercase tracking-widest px-2 mb-3">Previous</div>
-
-                    <div className="space-y-3">
-                        <div className="p-4 rounded-2xl bg-neutral-900/60 border border-white/5">
-                            <h4 className="text-[15px] font-bold text-white">Creative Development Principles</h4>
-                            <p className="text-xs text-white/50 mt-1">60fps smoothness, tactile spring dynamics, clean design systems.</p>
-                        </div>
-                        <div className="p-4 rounded-2xl bg-neutral-900/60 border border-white/5">
-                            <h4 className="text-[15px] font-bold text-white">Upcoming Features</h4>
-                            <p className="text-xs text-white/50 mt-1">Interactive widgets, sound effects, expanded app ecosystem.</p>
-                        </div>
-                    </div>
-                </div>
-            </motion.div>
+                        </section>
+                    )
+                })}
+                {!matches.length && <p className="mt-12 text-center text-xl text-[var(--secondary)]">No matching notes</p>}
+            </div>
         </motion.div>
     )
 }
