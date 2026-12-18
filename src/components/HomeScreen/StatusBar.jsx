@@ -10,7 +10,7 @@ function indiaTime() {
         .map(part => part.value).join(':')
 }
 
-export default function StatusBar({ inApp, light }) {
+export default function StatusBar({ inApp, light, track, onMusic }) {
     const [time, setTime] = useState(indiaTime)
 
     useEffect(() => {
@@ -34,7 +34,10 @@ export default function StatusBar({ inApp, light }) {
             <time aria-label={time + ' India time'} className="absolute top-[25px] left-[44px] w-[76px] text-center text-[20px] leading-[24px] font-semibold tracking-[-0.6px] tabular-nums">
                 {time}
             </time>
-            <div aria-hidden="true" className="absolute left-1/2 top-[14px] h-[43px] w-[155px] -translate-x-1/2 rounded-full bg-black" />
+            {track ? <button type="button" onClick={onMusic} aria-label={'Now playing: ' + track.name} className="pointer-events-auto absolute left-1/2 top-[14px] flex h-[43px] w-[155px] -translate-x-1/2 items-center justify-between rounded-full bg-black px-3">
+                {track.cover && <img src={track.cover} alt="" className="h-7 w-7 rounded-md object-cover" />}
+                <span aria-hidden="true" className="flex h-5 items-center gap-[3px]">{[0, 1, 2, 3].map(i => <span key={i} className="spotify-bar h-4 w-[3px] rounded-full bg-[#1ed760]" style={{ animationDuration: (0.35 + i * 0.13) + 's', animationDelay: (-i * 0.11) + 's' }} />)}</span>
+            </button> : <div aria-hidden="true" className="absolute left-1/2 top-[14px] h-[43px] w-[155px] -translate-x-1/2 rounded-full bg-black" />}
             <svg aria-hidden="true" viewBox="0 0 92 18" className="absolute right-[46px] top-[27px] h-[18px] w-[92px] fill-current">
                 <rect x="0" y="11" width="4" height="5" rx="1.2" />
                 <rect x="5.6" y="8" width="4" height="8" rx="1.2" />

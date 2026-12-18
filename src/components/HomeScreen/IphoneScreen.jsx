@@ -8,6 +8,7 @@ import DockSection from './dock/DockSection'
 import HomeIndicator from './dock/HomeIndicator'
 import SettingsApp from '../AppLayer/settingsApp/SettingsApp'
 import SpotifyApp from '../AppLayer/spotifyApp/SpotifyApp'
+import useSpotify from '../AppLayer/spotifyApp/useSpotify'
 import NotesApp from '../AppLayer/notesApp/NotesApp'
 import AppStoreApp from '../AppLayer/appStoreApp/AppStoreApp'
 import PhotosApp from '../AppLayer/photosApp/PhotosApp'
@@ -21,15 +22,13 @@ const screens = {
 }
 
 function currentApp() {
-    if (import.meta.env.DEV && sessionStorage.getItem('spotify_auth_state') && /[?&](code|error)=/.test(location.search)) {
-        return 'spotify'
-    }
     return apps.find(app => location.hash === '#' + app.id)?.id ?? null
 }
 
 export default function IphoneScreen() {
     const [activeApp, setActiveApp] = useState(currentApp)
     const [darkMode, setDarkMode] = useState(() => localStorage.getItem('phone-theme') !== 'light')
+    const music = useSpotify()
     const Screen = screens[activeApp]
     const light = !darkMode && activeApp !== 'spotify'
 
@@ -90,7 +89,7 @@ export default function IphoneScreen() {
                 WebkitBackfaceVisibility: 'hidden',
             }}
         >
-            <StatusBar inApp={!!activeApp} light={light && !!activeApp} />
+            <StatusBar inApp={!!activeApp} light={light && !!activeApp} track={music.current} onMusic={() => openApp('spotify')} />
             {activeApp && <HomeIndicator onHome={home} light={light} />}
 
             <motion.div
@@ -117,7 +116,7 @@ export default function IphoneScreen() {
 
             <AnimatePresence>
                 {Screen && (
-                    <Screen key={activeApp} onClose={back} onOpenApp={openApp}
+                    <Screen key={activeApp} onClose={back} onOpenApp={openApp} music={activeApp === 'spotify' ? music : undefined}
                         darkMode={darkMode} onToggleTheme={() => {
                             localStorage.setItem('phone-theme', darkMode ? 'light' : 'dark')
                             setDarkMode(!darkMode)

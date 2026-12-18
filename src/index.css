@@ -88,3 +88,6 @@ body {
 [data-appearance="light"] .phone-page .text-blue-400 { color: #005dc5; }
 [data-appearance="light"] .phone-page .text-amber-400 { color: #945100; }
 
+
+@keyframes spotify-beat { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: no-preference) { .spotify-bar { animation: spotify-beat ease-in-out infinite alternate; } }
